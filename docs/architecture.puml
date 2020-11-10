@@ -1,0 +1,68 @@
+@startuml data-nexus-architecture
+skinparam backgroundColor transparent
+
+cloud "Data Sources" as sources {
+    database "OLTP DBs" as oltp
+    queue "Event Streams" as events
+    storage "File Storage" as files
+}
+
+rectangle "Data Nexus" as nexus #LightBlue {
+    rectangle "Ingestion Layer" as ingestion {
+        rectangle "Stream Processors" as stream
+        rectangle "Batch Processors" as batch
+        rectangle "CDC Handlers" as cdc
+    }
+
+    rectangle "Lake Management" as lake #LightGreen {
+        database "Bronze Layer" as bronze
+        database "Silver Layer" as silver
+        database "Gold Layer" as gold
+    }
+
+    rectangle "Governance" as gov #Pink {
+        rectangle "Metadata Store" as metadata
+        rectangle "Data Catalog" as catalog
+        rectangle "Policy Engine" as policy
+    }
+
+    rectangle "Services" as services #Orange {
+        rectangle "Query Engine" as query
+        rectangle "ML Features" as ml
+        rectangle "APIs" as api
+    }
+}
+
+cloud "Consumers" as consumers {
+    rectangle "BI Tools" as bi
+    rectangle "ML Platform" as mlp
+    rectangle "Applications" as apps
+}
+
+sources --> ingestion : Ingest
+ingestion --> lake : Process
+lake --> services : Serve
+services --> consumers : Consume
+gov --> lake : Govern
+
+note right of ingestion
+  Multi-modal data
+  ingestion layer
+end note
+
+note right of lake
+  Medallion architecture
+  with quality controls
+end note
+
+note right of gov
+  Automated governance
+  and cataloging
+end note
+
+note right of services
+  Multi-purpose
+  data serving layer
+end note
+
+@enduml
