@@ -6,3 +6,5 @@ feat: Implement error handling
 feat: Add logging system
 // Updated: 2021-02-15T10:00:00
 feat: Implement data validation
+// Updated: 2021-03-15T10:00:00
+feat: Add unit tests
